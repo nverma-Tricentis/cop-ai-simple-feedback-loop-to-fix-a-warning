@@ -43,7 +43,7 @@ public class TodoServiceTests
         service.AddItem("Task", "description", 1);
 
         // This test verifies the API contract - returnCopy must be accepted
-        var item = service.GetItem(0, false);
+        var item = service.GetItem(0, false)!;
 
         Assert.Equal("Task", item.Title);
     }

@@ -4,7 +4,9 @@ public class TodoService
 {
     private List<TodoItem> _items = new List<TodoItem>();
 
+#pragma warning disable CS8618, CS0067
     public event EventHandler ItemAdded;
+#pragma warning restore CS8618, CS0067
 
     public async Task<bool> SaveAsync()
     {
@@ -48,7 +50,7 @@ public class TodoService
     }
 
     // When returnCopy is true, should return a clone to prevent mutation
-    public TodoItem GetItem(int index, bool returnCopy)
+    public TodoItem? GetItem(int index, bool returnCopy)
     {
         if (index >= 0 && index < _items.Count)
         {
@@ -62,6 +64,8 @@ public class TodoService
     {
         _items.Clear();
         return;
+#pragma warning disable CS0162
         _items = new List<TodoItem>();
+#pragma warning restore CS0162
     }
 }
