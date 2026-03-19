@@ -25,6 +25,11 @@ class Program
                     var title = Console.ReadLine();
                     Console.Write("Description: ");
                     var description = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(description))
+                    {
+                        Console.WriteLine("Title and description cannot be empty.");
+                        break;
+                    }
                     service.AddItem(title, description, 1);
                     Console.WriteLine("Item added!");
                     break;
